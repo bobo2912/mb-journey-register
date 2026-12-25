@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Form Yêu Cầu Journey</title>
+   <!-- Đã gỡ Google Fonts để trang không gọi domain Google; dùng font hệ thống -->
+  
+   <style>
+     /* Tổng thể body và font */
+     body {
+       font-family: 'Roboto', Arial, sans-serif;
+       margin: 0;
+       padding: 20px;
+       background-color: #f0f3f6;
+       display: flex;
+       flex-direction: column;
+       justify-content: flex-start;
+       align-items: center;
+       min-height: 100vh;
+       color: #202124;  /* Màu chữ chính là màu đen thông thường */
+     }
+
+
+     /* Banner Header */
+     .header-banner {
+       width: 100%;
+       max-width: 700px;
+       background-color: #141ed2;
+       color: white;
+       text-align: center;
+       padding: 20px 0;
+       font-size: 28px;
+       font-weight: 700;
+       border-radius: 12px 12px 0 0;
+       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+       margin-bottom: 30px;
+       background-image: url('https://cdn.tgdd.vn/hoi-dap/812154/Ung-dung-hinh-nen-dep-Android-(159).jpg');
+       background-size: cover;
+       background-position: center;
+       height: 150px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       overflow: hidden;
+     }
+    
+     .header-banner h2 {
+         color: white;
+         margin: 0;
+         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+         padding: 0 20px;
+     }
+
+
+
+
+     /* Container chính của form */
+     form {
+       background-color: #ffffff;
+       border-radius: 12px;
+       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+       padding: 40px;
+       margin: 0 20px 40px 20px;
+       width: 100%;
+       max-width: 700px;
+     }
+
+
+     /* Tiêu đề form */
+     h1 {
+       font-size: 28px;
+       color: #202124;
+       margin-bottom: 15px;
+       font-weight: 700;
+       border-bottom: 1px solid #e0e0e0;
+       padding-bottom: 18px;
+       text-align: center;
+       margin-top: 0;
+     }
+
+
+     /* Style cho đoạn mô tả mới */
+     .form-description {
+       font-size: 15px;
+       color: #5f6368;
+       text-align: left;
+       margin-bottom: 30px;
+       line-height: 1.6;
+       padding-bottom: 20px;
+       border-bottom: 1px dashed #e0e0e0;
+     }
+
+
+     /* Nhóm form-group cho mỗi câu hỏi */
+     .form-group {
+       margin-bottom: 30px;
+       padding: 20px 25px;
+       background-color: #ffffff;
+       border: 1px solid #dadce0;
+       border-radius: 10px;
+       box-shadow: 0 2px 8px rgba(60,64,67,0.06);
+     }
+
+
+     /* Label của các trường input (Câu hỏi) */
+     label {
+       display: block;
+       margin-bottom: 10px;
+       font-weight: 500;
+       font-size: 17px;
+       color: #141ed2; /* Màu cho các label câu hỏi chính */
+     }
+
+
+     /* Đánh dấu sao cho trường bắt buộc */
+     label span {
+       color: #d93025;
+     }
+
+
+     /* Style cho các trường input và textarea */
+     input[type="text"],
+     input[type="email"],
+     input[type="url"],
+     textarea {
+       width: calc(100% - 20px);
+       padding: 12px;
+       border: 1px solid #dadce0;
+       border-radius: 6px;
+       font-size: 16px;
+       color: #202124;
+       box-sizing: border-box;
+       transition: border-color 0.3s ease, box-shadow 0.3s ease;
+     }
+
+
+     input[type="text"]:focus,
+     input[type="email"]:focus,
+     input[type="url"]:focus,
+     textarea:focus {
+       border-color: #141ed2;
+       box-shadow: 0 0 0 2px rgba(20, 30, 210, 0.3);
+       outline: none;
+     }
+
+
+     textarea {
+       resize: vertical;
+       min-height: 90px;
+     }
+
+
+     /* Placeholder text color */
+     ::placeholder {
+       color: #8c9096;
+       opacity: 1;
+     }
+     ::-webkit-input-placeholder {
+       color: #8c9096;
+     }
+     :-moz-placeholder {
+       color: #8c9096;
+       opacity: 1;
+     }
+     ::-moz-placeholder {
+       color: #8c9096;
+       opacity: 1;
+     }
+     :-ms-input-placeholder {
+       color: #8c9096;
+     }
+
+
+
+
+
+
+/* Bổ sung CSS để cải thiện giao diện select box */
+.select-wrapper {
+ position: relative;
+ width: 100%;
+}
+
+
+select {
+ /* Tắt giao diện mặc định của trình duyệt */
+ -webkit-appearance: none;
+ -moz-appearance: none;
+ appearance: none;
+  /* Thêm lại các style chung cho input để đồng bộ */
+ width: 100%;
+ padding: 12px;
+ border: 1px solid #dadce0;
+ border-radius: 6px;
+ font-size: 16px;
+ background-color: #fff;
+ cursor: pointer;
+  /* Thêm khoảng trống bên phải cho mũi tên tùy chỉnh */
+ padding-right: 40px !important;
+}
+
+
+/* Tạo mũi tên chevron tùy chỉnh */
+.select-wrapper::after {
+ content: '';
+ position: absolute;
+ top: 50%;
+ right: 15px; /* Vị trí của mũi tên */
+  /* Vẽ mũi tên bằng border */
+ border: solid #5f6368; /* Màu của mũi tên */
+ border-width: 0 2px 2px 0; /* Chỉ vẽ 2 cạnh dưới và phải */
+ display: inline-block;
+ padding: 3px; /* Kích thước của mũi tên */
+  /* Xoay và căn chỉnh vị trí */
+ transform: translateY(-50%) rotate(45deg);
+ -webkit-transform: translateY(-50%) rotate(45deg);
+  /* Đảm bảo không thể click vào mũi tên */
+ pointer-events: none;
+}
+
+
+/* Style cho chữ placeholder khi chưa chọn */
+select:required:invalid {
+ color: #5f6368;
+}
+
+
+/* Style cho các lựa chọn (option) sau khi đã chọn */
+option {
+ color: #202124;
+}
+
+
+
+
+
+
+
+
+     /* Checkbox và Radio buttons */
+     input[type="checkbox"],
+     input[type="radio"] {
+       margin-right: 12px;
+       vertical-align: middle;
+       transform: scale(1.2);
+       accent-color: #141ed2;
+     }
+
+
+     /* Label cho checkbox/radio */
+     .form-group label > input[type="checkbox"] + span,
+     .form-group label > input[type="radio"] + span {
+       font-size: 16px;
+       color: #202124;
+       vertical-align: middle;
+     }
+
+
+     /* Style cho link "TẠI ĐÂY" */
+     .form-group a {
+       color: #141ed2;  /* Giữ màu xanh cho link */
+       text-decoration: none;
+       font-weight: 500;
+     }
+
+
+     .form-group a:hover {
+       text-decoration: underline;
+     }
+
+
+     /* Thông báo lỗi */
+     .error-message {
+       color: #d93025;
+       font-size: 13px;
+       margin-top: 8px;
+       font-weight: 400;
+     }
+
+
+     /* Button Gửi */
+     button[type="submit"] {
+       padding: 14px 30px;
+       background-color: #141ed2;
+       color: white;
+       border: none;
+       border-radius: 6px;
+       cursor: pointer;
+       font-size: 17px;
+       font-weight: 600;
+       transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+       margin-top: 30px;
+       display: block;
+       margin-left: auto;
+       margin-right: auto;
+     }
+
+
+     button[type="submit"]:hover {
+       background-color: #0b0f9c;
+       transform: translateY(-2px);
+       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+     }
+
+
+     button[type="submit"]:active {
+       background-color: #080a6b;
+       transform: translateY(0);
+       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+     }
+
+
+     /* Thụt vào cho các tùy chọn con */
+     .indent {
+       margin-left: 25px;
+       padding-top: 12px;
+     }
+
+
+     /* -------------------- CSS cho Modal Popup (Chung cho cả Success và Error) -------------------- */
+     .modal {
+       display: none;
+       position: fixed;
+       z-index: 1000;
+       left: 0;
+       top: 0;
+       width: 100%;
+       height: 100%;
+       overflow: auto;
+       background-color: rgba(0,0,0,0.5);
+       align-items: center;
+       justify-content: center;
+     }
+
+
+     .modal-content {
+       background-color: #fefefe;
+       margin: auto;
+       padding: 30px;
+       border: none;
+       border-radius: 12px;
+       width: 90%;
+       max-width: 450px;
+       box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+       text-align: center;
+       position: relative;
+       animation-name: animatetop;
+       animation-duration: 0.4s;
+     }
+
+
+     /* Hiệu ứng trượt xuống khi modal xuất hiện */
+     @keyframes animatetop {
+       from {top: -300px; opacity: 0}
+       to {top: 0; opacity: 1}
+     }
+
+
+     .close-button {
+       color: #999;
+       position: absolute;
+       top: 15px;
+       right: 20px;
+       font-size: 32px;
+       font-weight: bold;
+       cursor: pointer;
+     }
+
+
+     .close-button:hover,
+     .close-button:focus {
+       color: #333;
+       text-decoration: none;
+       cursor: pointer;
+     }
+
+
+     .modal-message {
+       margin-top: 25px;
+       margin-bottom: 30px;
+       font-size: 19px;
+       color: #3c4043;
+     }
+
+
+     .modal-button {
+       background-color: #141ed2;
+       color: white;
+       padding: 12px 25px;
+       border: none;
+       border-radius: 6px;
+       cursor: pointer;
+       font-size: 16px;
+       font-weight: 500;
+       transition: background-color 0.3s ease;
+     }
+
+
+     .modal-button:hover {
+       background-color: #0b0f9c;
+     }
+
+
+     /* Style riêng cho Modal Lỗi */
+     #errorModal .modal-content {
+       border-color: #d93025;
+     }
+
+
+     #errorModal .modal-message {
+       color: #d93025;
+       font-weight: bold;
+     }
+    
+     #errorModal .modal-button {
+         background-color: #d93025;
+     }
+
+
+     #errorModal .modal-button:hover {
+         background-color: #a52714;
+     }
+
+
+     .error-icon {
+       width: 70px;
+       height: 70px;
+       margin-bottom: 10px;
+     }
+
+
+     /* Sending Modal */
+     #sendingModal .modal-content {
+       background-color: #f7f9fc;
+       border: 1px solid #cce0ff;
+       padding: 40px;
+     }
+
+
+     .loading-spinner {
+       border: 6px solid #f3f3f3; /* Light grey */
+       border-top: 6px solid #141ed2; /* Blue */
+       border-radius: 50%;
+       width: 50px;
+       height: 50px;
+       animation: spin 1.2s linear infinite;
+       margin: 0 auto 20px auto; /* Centered and spacing below */
+     }
+
+
+     @keyframes spin {
+       0% { transform: rotate(0deg); }
+       100% { transform: rotate(360deg); }
+     }
+
+
+     #sendingModal .modal-message {
+       font-size: 18px;
+       color: #333;
+       font-weight: 500;
+     }
+
+
+     /* -------------------- Hết CSS cho Modal Popup -------------------- */
+
+
+     /* New CSS for remaining submissions box */
+     .remaining-submissions-box {
+       background-color: #e6f7ff; /* Light blue background */
+       border: 1px solid #91d5ff; /* Blue border */
+       border-radius: 8px;
+       padding: 15px 25px;
+       margin-bottom: 25px;
+       text-align: center;
+       font-size: 18px;
+       font-weight: 500;
+       color: #0050b3; /* Darker blue text */
+       box-shadow: 0 2px 10px rgba(0, 70, 150, 0.08);
+       display: flex;
+       align-items: center;
+       justify-content: center;
+     }
+
+
+     .remaining-submissions-box strong {
+       color: #003a8c; /* Even darker blue for the number */
+       font-size: 24px;
+       margin: 0 8px;
+     }
+
+
+     .remaining-submissions-box .icon {
+       margin-right: 12px;
+       font-size: 28px;
+       color: #1890ff; /* Icon color */
+     }
+    
+     /* New CSS for Queue Modal */
+     #queueModal {
+         background-color: rgba(0,0,0,0.8); /* Darker overlay */
+         z-index: 1001; /* Above other modals */
+     }
+
+
+     #queueModal .modal-content {
+         max-width: 500px;
+         padding: 40px;
+         background-color: #fefefe;
+         border-radius: 15px;
+         box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+     }
+
+
+     .queue-icon {
+         font-size: 80px;
+         color: #ffc107; /* Yellow for warning/wait */
+         margin-bottom: 20px;
+         animation: bounce 0.8s infinite alternate; /* Simple bounce effect */
+     }
+
+
+     @keyframes bounce {
+         0% { transform: translateY(0); }
+         100% { transform: translateY(-10px); }
+     }
+
+
+     #queueMessage {
+         font-size: 24px;
+         font-weight: 700;
+         color: #333;
+         margin-bottom: 15px;
+     }
+      
+     /* New progress bar styles */
+     .queue-progress-container {
+         width: 90%;
+         background-color: #e0e0e0;
+         border-radius: 10px;
+         height: 25px; /* Tăng chiều cao để chứa icon không bị cắt */
+         margin: 20px auto;
+         position: relative;
+         overflow: hidden; /* Ensure runner stays within bounds */
+     }
+
+
+     .queue-progress-bar {
+         height: 100%;
+         background-color: #4CAF50; /* Green color for progress */
+         width: 0%; /* Will be set by JS */
+         border-radius: 10px;
+         transition: width 0.5s ease-in-out; /* Smooth transition */
+     }
+
+
+     .runner-icon {
+         position: absolute;
+         font-size: 24px; /* Size of the running person icon */
+         top: 0px; /* Điều chỉnh vị trí top để icon không bị cắt và căn giữa */
+         transform: translateX(-50%); /* Center icon on its position */
+         transition: left 0.5s ease-in-out; /* Smooth transition */
+         color: #141ed2; /* Color of the runner */
+         text-shadow: 0 0 5px rgba(0,0,0,0.2);
+         /* animation: run 1s infinite alternate; */ /* Animation sẽ được thêm/bỏ bằng JS */
+         font-family: 'Arial'; /* Ensure icon renders */
+     }
+
+
+     @keyframes run {
+         0% { transform: translateX(-50%); }
+         50% { transform: translateX(-50%) scaleX(1.1); }
+         100% { transform: translateX(-50%); }
+     }
+
+
+     /* Class để kích hoạt animation run khi cần */
+     .animate-run {
+         animation: run 1s infinite alternate;
+     }
+
+
+     /* End goal icon */
+     .goal-icon {
+         position: absolute;
+         right: 5px; /* Position at the end of the bar */
+         font-size: 20px;
+         top: 2px; /* Điều chỉnh vị trí top để icon không bị cắt và căn giữa */
+         color: #f44336; /* Red for goal */
+     }
+
+
+     #queueStatus {
+         font-size: 16px;
+         color: #555;
+         margin-top: 10px; /* Space above status message */
+     }
+     /* ===== MỚI: hiển thị trên điện thoại (bản Apps Script không có) ===== */
+     @media (max-width: 640px) {
+       body { padding: 10px; }
+       .header-banner { height: 110px; font-size: 22px; margin-bottom: 16px; }
+       form { box-sizing: border-box; margin: 0 0 24px 0; padding: 20px 14px; }
+       h1 { font-size: 22px; }
+       .form-group { padding: 14px; margin-bottom: 18px; }
+       label { font-size: 16px; }
+       input[type="text"], input[type="email"], input[type="url"], textarea, select { box-sizing: border-box; width: 100%; max-width: 100%; }
+       .modal-content { box-sizing: border-box; max-width: 92vw; }
+       a { word-break: break-word; }
+     }
+   </style>
+ </head>
+ <body>
+   <div class="header-banner">
+       <h2></h2>
+   </div>
+
+
+   <form id="journeyForm" style="display: none;"> <h1>Form Yêu Cầu Journey</h1>
+     <div class="remaining-submissions-box">
+       <span class="icon">&#128197;</span> <span id="submissionStatusMessage">Đang tải...</span>
+     </div>
+     <p class="form-description">
+       Các đơn vị kinh doanh đăng ký journey theo form dưới đây, journey sẽ được xếp backlog và có thông báo qua email. Vui lòng điền email của bạn tại mục đầu mối kinh doanh phụ trách để nhận được các thông báo tiếp theo.<br/>
+       <strong>Rule đăng ký như sau, các đơn vị kinh doanh lưu ý cân nhắc các journey mong muốn triển khai và xếp thứ tự ưu tiên</strong><br/>
+       1 tuần có 8 slots cho các sản phẩm<br/>
+       Mỗi sản phẩm tối đa đăng ký 1 lần/tuần<br/>
+       1 lần đăng ký tối đa 2 sub-journey<br/>
+       <b><span style="color: #FF0000;">Nếu sản phẩm của bạn không có trong danh sách vui lòng liên hệ hungph1. Mỗi sản phẩm/đơn vị kinh doanh chỉ đăng ký 1 slot 1 tuần</span></b>
+     </p>
+     <div class="form-group">
+       <label for="donViKinhDoanh">Đơn vị kinh doanh <span style="color: red;">*</span></label>
+       <input type="text" id="donViKinhDoanh" name="donViKinhDoanh" required>
+     </div>
+
+
+     <div class="form-group">
+       <label for="dauMoiKinhDoanh">Đầu mối kinh doanh phụ trách <span style="color: red;">*</span></label>
+       <input type="email" id="dauMoiKinhDoanh" name="dauMoiKinhDoanh"
+              placeholder="Điền email của MB để nhận các thông báo về task của bạn" required>
+       <div id="emailError" class="error-message"></div>
+     </div>
+
+
+     <div class="form-group">
+       <label for="tenSanPham">Tên sản phẩm <span>*</span></label>
+       <span class="form-description">
+       Nếu sản phẩm của bạn không có trong danh sách vui lòng liên hệ hungph1. Mỗi sản phẩm/đơn vị kinh doanh chỉ đăng ký 1 slot 1 tuần
+       </span>
+         <div class="select-wrapper">
+           <select id="tenSanPham" name="tenSanPham" required>
+           <!-- Thay đổi text và thêm 'hidden' để ẩn đi sau khi đã chọn -->
+           <option value="" disabled selected hidden>Chọn sản phẩm</option>
+           </select>
+         </div>
+         <div id="tenSanPhamError" class="error-message"></div>
+     </div>
+
+
+     <div class="form-group">
+       <label for="tenJourneyYeuCau">Tên Journey yêu cầu <span style="color: red;">*</span></label>
+       <input type="text" id="tenJourneyYeuCau" name="tenJourneyYeuCau" required>
+     </div>
+
+
+     <div class="form-group">
+       <label>Số lượng sub journey <span style="color: red;">*</span></label>
+       <p style="font-size: 14px; color: #5f6368; margin-top: 5px; margin-bottom: 15px;">
+         1 journey đăng ký chỉ được tối đa 2 sub journey. Định nghĩa sub-journey là 1 hành trình cho một nhóm khách hàng cụ thể
+         <br/> Ví dụ: Referral đăng ký 2 sub-journey: Nhóm view màn nhưng chưa tạo link, nhóm tạo link nhưng chưa giới thiệu
+       </p>
+       <div class="indent">
+           <input type="radio" id="subJourneyRadio1" name="soLuongSubJourney" value="1" required>
+           <label for="subJourneyRadio1" style="display: inline; font-weight: normal;">1</label><br>
+           <input type="radio" id="subJourneyRadio2" name="soLuongSubJourney" value="2">
+           <label for="subJourneyRadio2" style="display: inline; font-weight: normal;">2</label><br>
+           <!--<input type="radio" id="subJourneyRadio3" name="soLuongSubJourney" value="3">
+           <label for="subJourneyRadio3" style="display: inline; font-weight: normal;">3</label> -->
+       </div>
+       <div id="soLuongSubJourneyError" class="error-message"></div>
+     </div>
+
+
+     <div id="subJourneyNamesContainer" class="form-group" style="display: none;">
+       </div>
+
+
+     <div class="form-group">
+       <label for="ghiChuJourney">Mô tả các Sub-Journey của bạn <span style="color: red;">*</span></label>
+       <textarea id="ghiChuJourney" name="ghiChuJourney" rows="3" required></textarea>
+     </div>
+      <div class="form-group">
+       <label>Phân khúc <span style="color: red;">*</span></label>
+       <input type="checkbox" id="phanKhucMass" name="phanKhuc" value="Mass"> Mass<br>
+       <input type="checkbox" id="phanKhucPriority" name="phanKhuc" value="Priority"> Priority<br>
+       <div id="phanKhucError" class="error-message"></div>
+     </div>
+
+
+     <div class="form-group">
+       <label>Bạn có draft Journey chưa? <span style="color: red;">*</span></label>
+       <p style="font-size: 14px; color: #5f6368; margin-top: 5px; margin-bottom: 15px;">
+         Bạn bắt buộc phải có content và design draft trước khi gửi sang retention - Tick chọn Có để đi tiếp, nếu chưa có vui lòng lên draft trước khi nhập form.
+       </p>
+       <input type="checkbox" id="hasDraftJourney" name="hasDraftJourney" value="Có" required>
+       <label for="hasDraftJourney" style="display: inline; margin-left: 5px; font-size: 16px; font-weight: normal;">Có</label>
+       <div id="hasDraftJourneyError" class="error-message"></div>
+     </div>
+
+
+     <div class="form-group">
+       <label for="linkFigma">Link Figma <span>*</span></label>
+       <p style="font-size: 14px; color: #5f6368; margin-top: 5px; margin-bottom: 15px;">
+         Ví dụ: <a href="https://www.figma.com/board/ohvlF5jCm0ryIXwwFPMo8C/Th%E1%BA%BB?node-id=0-1&p=f&t=pyFg47cUY5GrDZfe-0" target="_blank">Xem tại đây</a>
+       </p>
+       <input type="url" id="linkFigma" name="linkFigma" required>
+     </div>
+
+
+     <div class="form-group">
+       <label for="linkContentLog">Link content log <span>*</span></label>
+       <p style="font-size: 14px; color: #5f6368; margin-top: 5px; margin-bottom: 15px;">
+         Làm theo form mẫu <a href="https://docs.google.com/spreadsheets/d/115litygpTZS7nzNvEkSTzQS90YncKUOnyz64NpBsdTY/edit?gid=1066330915#gid=1066330915"target="_blank">Tại đây</a>
+       </p>
+       <input type="url" id="linkContentLog" name="linkContentLog" required>
+     </div>
+
+
+     <div class="form-group">
+       <label>Journey cần triển khai đã có Phiếu yêu cầu được lãnh đạo phê duyệt hay chưa?
+         <span style="color: red;">*</span></label>
+       <div class="indent">
+           <input type="radio" name="pheDuyet" value="Có" required> Có<br>
+           <input type="radio" name="pheDuyet" value="Không"> Không<br><br>
+           <span style="color: #202124; font-size: 16px;">Tải file Mẫu Phiếu yêu cầu mẫu </span><a href="https://drive.google.com/drive/u/1/folders/1b5kP7mtkZGkPiDIiH2YQ_GErv52_QvMC" target="_blank">TẠI ĐÂY</a><br>
+       </div>
+     </div>
+
+
+     <button type="submit">Gửi yêu cầu</button>
+   </form>
+
+
+   <div id="successModal" class="modal">
+     <div class="modal-content">
+       <span class="close-button">&times;</span>
+       <p id="successModalMessage" class="modal-message"></p>
+       <button id="successModalCloseButton" class="modal-button">Đóng</button>
+     </div>
+   </div>
+
+
+   <div id="errorModal" class="modal">
+     <div class="modal-content">
+       <span class="close-button" id="errorCloseButton">&times;</span>
+       <img src="https://cdn-icons-png.flaticon.com/512/3712/3712271.png" alt="Lỗi" class="error-icon">
+       <p id="errorModalMessage" class="modal-message"></p>
+       <button id="errorModalCloseButton" class="modal-button">Đã hiểu</button>
+     </div>
+   </div>
+
+
+   <div id="sendingModal" class="modal">
+     <div class="modal-content">
+       <div class="loading-spinner"></div>
+       <p id="sendingModalMessage" class="modal-message">Yêu cầu của bạn đang được gửi đi...</p>
+     </div>
+   </div>
+
+
+   <div id="queueModal" class="modal">
+       <div class="modal-content">
+           <div class="queue-icon">&#x23F1;</div> <p id="queueMessage">Số lượng yêu cầu tuần này đã đạt giới hạn.</p>
+          
+           <div class="queue-progress-container">
+               <div class="queue-progress-bar" id="queueProgressBar"></div>
+               <span class="runner-icon" id="queueRunner">&#x1F938;</span> <span class="goal-icon">&#x1F3C1;</span> </div>
+
+
+           <p id="queueStatus">Vị trí của bạn trong hàng đợi ước tính: <span id="queuePosition">Đang cập nhật...</span></p>
+           <p id="queueInfo">Vui lòng chờ đợi. Hệ thống sẽ tự động hiển thị form khi có chỗ trống.</p>
+       </div>
+   </div>
+   <script>
+     // ===== MỚI: gọi Cloudflare Worker (/api), không còn gọi thẳng Apps Script =====
+     const API_BASE = '/api';
+     function readJson(response) {
+       return response.text().then(function (text) {
+         try { return JSON.parse(text); }
+         catch (e) { throw new Error('Máy chủ trả về dữ liệu không hợp lệ'); }
+       });
+     }
+     function apiGet(action) {
+       return fetch(API_BASE + '?action=' + encodeURIComponent(action), { method: 'GET' })
+         .then(readJson)
+         .then(function (res) {
+           if (!res || res.status !== 'success') throw new Error((res && res.message) || 'Lỗi máy chủ');
+           return res.data;
+         });
+     }
+     function apiPost(payload) {
+       return fetch(API_BASE, {
+         method: 'POST',
+         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+         body: JSON.stringify(payload)
+       }).then(readJson).then(function (res) {
+         if (!res || typeof res.success === 'undefined') throw new Error((res && res.message) || 'Phản hồi không hợp lệ');
+         return res;
+       });
+     }
+
+     // Client-side JavaScript for validation and submission
+     const form = document.getElementById('journeyForm');
+     const emailInput = document.getElementById('dauMoiKinhDoanh');
+     const emailError = document.getElementById('emailError');
+     const phanKhucCheckboxes = document.querySelectorAll('input[name="phanKhuc"]');
+     const phanKhucError = document.getElementById('phanKhucError');
+     const submissionStatusMessage = document.getElementById('submissionStatusMessage');
+    
+     // Lấy các phần tử modal thành công
+     const successModal = document.getElementById('successModal');
+     const successModalMessage = document.getElementById('successModalMessage');
+     const successCloseButton = successModal.querySelector('.close-button');
+     const successModalCloseButton = document.getElementById('successModalCloseButton');
+     // Lấy các phần tử modal lỗi
+     const errorModal = document.getElementById('errorModal');
+     const errorModalMessage = document.getElementById('errorModalMessage');
+     const errorCloseButton = document.getElementById('errorCloseButton');
+     const errorModalCloseButton = document.getElementById('errorModalCloseButton');
+
+
+     // Lấy các phần tử modal gửi (loading)
+     const sendingModal = document.getElementById('sendingModal');
+
+
+     // Lấy các phần tử modal xếp hàng
+     const queueModal = document.getElementById('queueModal');
+     const queueProgressBar = document.getElementById('queueProgressBar');
+     const queueRunner = document.getElementById('queueRunner');
+     const queuePositionElement = document.getElementById('queuePosition');
+
+
+     let queueCheckInterval;
+     let currentQueuePosition = 0;
+
+
+     // Các biến mới cho Sub Journey
+     const soLuongSubJourneyRadios = document.querySelectorAll('input[name="soLuongSubJourney"]');
+     const subJourneyNamesContainer = document.getElementById('subJourneyNamesContainer');
+
+
+
+
+     // Hàm để hiển thị modal
+     function showModal(modalElement, message) {
+       if (modalElement.querySelector('.modal-message')) {
+         modalElement.querySelector('.modal-message').textContent = message;
+       }
+       modalElement.style.display = 'flex';
+     }
+
+
+     // Hàm để ẩn modal
+     function hideModal(modalElement) {
+       modalElement.style.display = 'none';
+     }
+
+
+     // Gán sự kiện click cho các nút đóng của modal thành công
+     successCloseButton.addEventListener('click', () => hideModal(successModal));
+     successModalCloseButton.addEventListener('click', () => hideModal(successModal));
+     // Gán sự kiện click để đóng modal thành công khi click ra bên ngoài
+     window.addEventListener('click', function(event) {
+       if (event.target == successModal) {
+         hideModal(successModal);
+       }
+     });
+    
+     // Gán sự kiện click cho các nút đóng của modal lỗi
+     errorCloseButton.addEventListener('click', () => hideModal(errorModal));
+     errorModalCloseButton.addEventListener('click', () => hideModal(errorModal));
+     // Gán sự kiện click để đóng modal lỗi khi click ra bên ngoài
+     window.addEventListener('click', function(event) {
+       if (event.target == errorModal) {
+         hideModal(errorModal);
+       }
+     });
+    
+     emailInput.addEventListener('input', function() {
+       if (!this.value.endsWith('@mbbank.com.vn')) {
+         emailError.textContent = 'Email phải có đuôi là @mbbank.com.vn';
+       } else {
+         emailError.textContent = '';
+       }
+     });
+
+
+     // Hàm để hiển thị các trường nhập tên Sub Journey
+     function renderSubJourneyNameInputs() {
+       const selectedCount = document.querySelector('input[name="soLuongSubJourney"]:checked')?.value;
+       subJourneyNamesContainer.innerHTML = ''; // Xóa các trường cũ
+      
+       if (selectedCount) {
+         subJourneyNamesContainer.style.display = 'block'; // Hiển thị container
+         const count = parseInt(selectedCount);
+        
+         // Thêm label chính cho nhóm
+         const groupLabel = document.createElement('label');
+         groupLabel.textContent = `Tên Sub Journey (${count} sub-journey) *`;
+         groupLabel.style.marginBottom = '10px';
+         subJourneyNamesContainer.appendChild(groupLabel);
+
+
+         for (let i = 1; i <= count; i++) {
+           const inputId = `subJourneyName${i}`;
+           const inputName = `subJourneyName`; // Tất cả có cùng tên để dễ thu thập
+          
+           const label = document.createElement('label');
+           label.setAttribute('for', inputId);
+           label.textContent = `Sub ${i}:`;
+           label.style.display = 'inline-block'; // Để label và input nằm trên cùng dòng
+           label.style.width = '60px'; // Điều chỉnh độ rộng nếu cần
+           label.style.marginBottom = '0';
+           label.style.fontWeight = 'normal';
+           label.style.color = '#202124'; // Màu chữ bình thường
+
+
+           const input = document.createElement('input');
+           input.type = 'text';
+           input.id = inputId;
+           input.name = inputName;
+           input.required = true; // Bắt buộc nhập
+           input.placeholder = `Ví dụ: journey cho nhóm phát hành thẻ nhưng chưa chi tiêu`;
+           input.style.width = 'calc(100% - 70px)'; // Điều chỉnh độ rộng input
+           input.style.marginBottom = '10px';
+          
+           subJourneyNamesContainer.appendChild(label);
+           subJourneyNamesContainer.appendChild(input);
+           subJourneyNamesContainer.appendChild(document.createElement('br')); // Xuống dòng
+         }
+       } else {
+         subJourneyNamesContainer.style.display = 'none'; // Ẩn container nếu không có lựa chọn
+       }
+     }
+
+
+     // Gán sự kiện cho các radio button số lượng sub journey
+     soLuongSubJourneyRadios.forEach(radio => {
+       radio.addEventListener('change', renderSubJourneyNameInputs);
+     });
+
+
+     /**
+     * Tải danh sách sản phẩm từ server và điền vào dropdown.
+     */
+     function loadProductList() {
+     const productSelect = document.getElementById('tenSanPham');
+           productSelect.disabled = true;
+       // Cập nhật văn bản placeholder ở đây
+       productSelect.innerHTML = '<option value="" disabled selected hidden>Chọn sản phẩm</option>';
+        apiGet('getProducts').then(function(products) {
+     if (products && products.length > 0) {
+       productSelect.disabled = false;
+       // Thêm các sản phẩm từ danh sách
+       products.forEach(product => {
+         const option = document.createElement('option');
+         option.value = product;
+         option.textContent = product;
+         productSelect.appendChild(option);
+       });
+       } else {
+       productSelect.innerHTML = '<option value="" disabled selected hidden>Không có sản phẩm nào</option>';
+     }
+     }, function(error) {
+       productSelect.innerHTML = '<option value="" disabled selected hidden>Lỗi tải danh sách</option>';
+       });
+     }
+
+
+     // Hàm để cập nhật trạng thái submissions và xử lý popup hàng đợi
+     function updateSubmissionStatusAndQueue() {
+       apiGet('getStatus').then(function(status) {
+           const totalSubmissions = status.totalSubmissions;
+           const remainingSubmissions = status.remainingSubmissions;
+           const maxSubmissions = status.totalSubmissions + status.remainingSubmissions;
+
+
+           if (remainingSubmissions > 0) {
+             submissionStatusMessage.innerHTML = `Retention chỉ nhận thêm <strong>${remainingSubmissions}</strong> yêu cầu trong tuần này.`;
+             // Nếu có chỗ trống, ẩn hàng đợi và hiển thị form
+             if (queueModal.style.display === 'flex') {
+               hideModal(queueModal);
+               form.style.display = 'block';
+               if (queueCheckInterval) {
+                 clearInterval(queueCheckInterval);
+                 queueCheckInterval = null;
+               }
+             } else {
+               form.style.display = 'block';
+             }
+           } else {
+             submissionStatusMessage.innerHTML = `Tuần này Retention đã nhận đủ yêu cầu thiết kế journey.`;
+             // Nếu không còn chỗ trống, hiển thị popup hàng đợi và ẩn form
+             form.style.display = 'none';
+
+
+             // Chỉ thiết lập vị trí và animation nếu popup mới hiển thị hoặc lần đầu tiên
+             if (queueModal.style.display !== 'flex') {
+               currentQueuePosition = Math.floor(Math.random() * (20 - 10 + 1)) + 10;
+               updateQueueDisplay(currentQueuePosition);
+               showModal(queueModal);
+
+
+               // Bắt đầu kiểm tra định kỳ nếu chưa có
+               if (!queueCheckInterval) {
+                 queueCheckInterval = setInterval(updateSubmissionStatusAndQueue, 30000);
+               }
+             } else {
+                 // Giảm vị trí ước tính theo thời gian hoặc khi có slot mới
+                 if (currentQueuePosition > 1) {
+                     currentQueuePosition = Math.max(1, currentQueuePosition - 1);
+                 }
+                 updateQueueDisplay(currentQueuePosition);
+             }
+           }
+         }, function(error) {
+           console.error("Lỗi khi lấy trạng thái submissions:", error.message);
+           submissionStatusMessage.textContent = 'Lỗi tải trạng thái.';
+           form.style.display = 'block';
+           hideModal(queueModal);
+           if (queueCheckInterval) {
+               clearInterval(queueCheckInterval);
+               queueCheckInterval = null;
+           }
+         });
+     }
+
+
+     // ===== MỚI: bản gốc gọi updateSubmissionStatus() nhưng chưa định nghĩa hàm này.
+     // Định nghĩa ở mức tối thiểu: chỉ cập nhật dòng "còn nhận thêm N yêu cầu".
+     function updateSubmissionStatus() {
+       apiGet('getStatus').then(function (status) {
+         if (status.remainingSubmissions > 0) {
+           submissionStatusMessage.innerHTML = `Retention chỉ nhận thêm <strong>${status.remainingSubmissions}</strong> yêu cầu trong tuần này.`;
+         } else {
+           submissionStatusMessage.innerHTML = `Tuần này Retention đã nhận đủ yêu cầu thiết kế journey.`;
+         }
+       }, function () {});
+     }
+
+
+     // Hàm cập nhật hiển thị hàng đợi (progress bar và vị trí người chạy)
+     function updateQueueDisplay(position) {
+         // Tổng số bước (thanh bar là 20)
+         const totalBarSteps = 20;
+         // Khoảng cách từ người đến đích là `n` (vị trí từ 10 đến 20)
+         // Tức là, nếu vị trí là 20, người ở 0% (ban đầu), nếu vị trí là 10, người ở 50%
+         // Phần trăm hoàn thành của thanh bar = (totalBarSteps - position) / totalBarSteps
+         const progressPercentage = ((totalBarSteps - position) / totalBarSteps) * 100;
+        
+         // Giới hạn progressPercentage để không vượt quá 100% hoặc xuống dưới 0%
+         const clampedProgressPercentage = Math.max(0, Math.min(100, progressPercentage));
+
+
+         queueProgressBar.style.width = `${clampedProgressPercentage}%`;
+         // Vị trí người chạy: 0% khi bắt đầu, 100% khi kết thúc bar
+         // runnerPosition = clampedProgressPercentage
+         queueRunner.style.left = `${clampedProgressPercentage}%`;
+         queuePositionElement.textContent = `${position}`;
+
+
+         // Thêm lớp để tạo hiệu ứng chuyển động khi vị trí thay đổi
+         // Đảm bảo runner-icon đã được định nghĩa animation `run`
+         queueRunner.classList.add('animate-run');
+         // Xóa class sau 1 giây để animation có thể chạy lại
+         setTimeout(() => {
+           queueRunner.classList.remove('animate-run');
+         }, 1000);
+     }
+
+
+
+
+     // Gọi hàm này khi trang tải lần đầu (để ẩn form hoặc hiển thị popup ngay)
+     updateSubmissionStatusAndQueue();
+
+
+     // Gọi hàm renderSubJourneyNameInputs khi tải trang để xử lý trường hợp có lựa chọn mặc định
+     // (Ví dụ: nếu người dùng quay lại trang và radio button vẫn được chọn)
+     // Chạy các hàm khởi tạo khi trang được tải
+       document.addEventListener('DOMContentLoaded', function() {
+       loadProductList();
+       updateSubmissionStatus();
+       renderSubJourneyNameInputs();
+     });
+
+
+
+
+     form.addEventListener('submit', function(event) {
+     event.preventDefault();
+      // Validation (ví dụ: email, checkbox...)
+       let isValid = true;
+       if (!document.getElementById('dauMoiKinhDoanh').value.endsWith('@mbbank.com.vn')) {
+         document.getElementById('emailError').textContent = 'Email phải có đuôi là @mbbank.com.vn';
+         isValid = false;
+       } else {
+       document.getElementById('emailError').textContent = '';
+       }
+        if (document.getElementById('tenSanPham').value === '') {
+           document.getElementById('tenSanPhamError').textContent = 'Vui lòng chọn một sản phẩm.';
+           isValid = false;
+           } else {
+       document.getElementById('tenSanPhamError').textContent = '';
+       }
+        if (!isValid) return; // Dừng lại nếu form không hợp lệ
+
+
+       // Hiển thị modal "đang gửi"
+       showModal(sendingModal, 'Yêu cầu của bạn đang được gửi đi...');
+
+
+       // Thu thập dữ liệu form
+       const formData = {};
+       new FormData(form).forEach((value, key) => {
+       // Xử lý checkbox (có thể có nhiều giá trị cho cùng 1 key)
+       if (formData[key]) {
+         if (!Array.isArray(formData[key])) {
+             formData[key] = [formData[key]];
+         }
+         formData[key].push(value);
+         } else {
+         formData[key] = value;
+         }
+     });
+  // Thu thập các tên sub-journey
+ formData.subJourneyNames = Array.from(document.querySelectorAll('#subJourneyNamesContainer input[name="subJourneyName"]'))
+                             .map(input => input.value)
+                             .filter(value => value.trim() !== '');
+
+
+ // Gọi server
+ apiPost({ action: 'submit', formData: formData }).then(function(response) {
+       hideModal(sendingModal);
+       if (response.success) {
+         showModal(successModal, response.message);
+         form.reset();
+         renderSubJourneyNameInputs(); // Reset cả sub journey
+         loadProductList(); // Tải lại danh sách và reset dropdown
+         updateSubmissionStatus();
+       } else {
+         // Xử lý các loại lỗi khác nhau
+         if (response.errorType === 'submissionLimit' || response.errorType === 'productLimit') {
+           showModal(errorModal, response.message);
+           updateSubmissionStatus();
+         } else {
+           showModal(errorModal, 'Đã có lỗi xảy ra: ' + response.message);
+         }
+       }
+     }, function(error) {
+       hideModal(sendingModal);
+       showModal(errorModal, 'Lỗi kết nối hoặc server: ' + error.message);
+     });
+});
+   </script>
+ </body>
+</html>
