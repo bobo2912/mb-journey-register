@@ -5,7 +5,7 @@
 // ============================================================================
 
 // >>> DÁN LINK WEB APP APPS SCRIPT CỦA FORM JOURNEY VÀO ĐÂY (dạng https://script.google.com/macros/s/..../exec) <<<
-const EXEC_URL = 'DAN_LINK_WEB_APP_VAO_DAY';
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbwzZT60pperle63gLu59D_6qrYuMn_CRujxeS44ksMqV6HICoj--swwjH59rsPqQs50fA/exec';
 
 export default {
   async fetch(request, env) {
